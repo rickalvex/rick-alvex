@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick Alvex - Official Website</title>
+    <style>
+        /* Базові налаштування кольорів сайту */
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #161616;
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+            --neon-accent: #00f3ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Загальні налаштування сайту */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* НОВИЙ ШАР: Динамічний рухомий фон */
+        .bg-moving {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120vh;
+            background-image: url('hero-bg.png'); 
+            background-size: cover;
+            background-position: center top;
+            z-index: -1;
+            will-change: transform;
+        }
+
+        /* 1. Головний екран */
+        .hero-parallax {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* Кнопка з неоновим світінням */
+        .neon-btn {
+            display: inline-block;
+            padding: 14px 36px;
+            color: var(--bg-color);
+            background-color: var(--neon-accent);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            box-shadow: 0 0 15px var(--neon-accent);
+            transition: all 0.3s ease;
+        }
+
+        .neon-btn:hover {
+            box-shadow: 0 0 25px var(--neon-accent), 0 0 50px var(--neon-accent);
+            transform: scale(1.05);
+        }
+
+        /* Основний контейнер для контенту */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        section {
+            margin-bottom: 90px;
+        }
+
+        section h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Лінія під заголовками */
+        section h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--neon-accent);
+            margin: 12px auto 0 auto;
+            box-shadow: 0 0 8px var(--neon-accent);
+        }
+
+        /* Про проєкт */
+        .about-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            background-color: rgba(13, 13, 13, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        /* Вбудований головний плеєр */
+        .player-container {
+            margin-bottom: 45px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: rgba(13, 13, 13, 0.8);
+        }
+
+        /* Сітка дискографії */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        /* Стиль для посилань-карток */
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card {
+            background-color: rgba(22, 22, 22, 0.85);
+            backdrop-filter: blur(5px);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            border: 1px solid #1f1f1f;
+            height: 100%;
+        }
+
+        .card-link:hover .card {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 243, 255, 0.15);
+            border-color: var(--neon-accent);
+        }
+
+        /* Стиль для обкладинок треків */
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Секція майбутніх релізів */
+        .upcoming-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .upcoming-box {
+            background: linear-gradient(135deg, rgba(22, 22, 22, 0.9) 0%, rgba(13, 13, 13, 0.9) 100%);
+            backdrop-filter: blur(5px);
+            border: 1px dashed rgba(0, 243, 255, 0.4);
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .upcoming-box img {
+            width: 180px;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            border: 1px solid #2a2a2a;
+        }
+
+        .upcoming-box h3 {
+            font-size: 1.5rem;
+            color: var(--neon-accent);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* Посилання на соціалки */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            background-color: rgba(13, 13, 13, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--neon-accent);
+            text-shadow: 0 0 10px var(--neon-accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #444;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(17, 17, 17, 0.5);
+            letter-spacing: 1px;
+        }
+
+        /* АДАПТИВНІСТЬ ДЛЯ МОБІЛЬНИХ */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+                letter-spacing: 4px;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .card {
+                padding: 12px;
+            }
+            .card h3 {
+                font-size: 1rem;
+            }
+            .card p {
+                font-size: 0.8rem;
+            }
+
+            .upcoming-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .upcoming-box {
+                padding: 20px 10px;
+            }
+            .upcoming-box img {
+                width: 100px;
+                margin-bottom: 10px;
+            }
+            .upcoming-box h3 {
+                font-size: 1.1rem;
+            }
+            .upcoming-box p {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Рухомий шар фону -->
+    <div class="bg-moving"></div>
+
+    <!-- 1. Ефектний перший екран (Hero Section) -->
+    <section class="hero-parallax">
+        <div class="hero-content">
+            <h1>Rick Alvex</h1>
+            <p>Новий сингл вже доступний для прослуховування</p>
+            <a href="https://open.spotify.com/track/6pPGhjDCIqzQhh1DQT9APH?si=AcmWNnQKTgWNl1l4Wubdgg&utm_source=copy-link" target="_blank" class="neon-btn">Слухати трек</a>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- Концепція проєкту -->
+        <section id="about">
+            <h2>Про проєкт</h2>
+            <div class="about-text">
+                <p>Електронна музика, що занурює в особливу атмосферу нічних доріг, глибоких почуттів та історій, закарбованих у мелодіях. Кожен звук тут створений для того, щоб торкнутися емоцій і перенести слухача у простір витончених музичних образів.</p>
+            </div>
+        </section>
+
+        <!-- Головний плеєр та Дискографія -->
+        <section id="music">
+            <h2>Релізи</h2>
+            
+            <div class="player-container">
+                <!-- Вбудований плеєр Spotify -->
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/6pPGhjDCIqzQhh1DQT9APH?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+
+            <!-- Сітка з релізами -->
+            <div class="grid">
+                <a href="https://open.spotify.com/track/0gZnqmbh4RB0LGotWb2rBN" target="_blank" class="card-link">
+                    <div class="card">
+                        <img src="phantom.jpg" alt="Фантом" class="card-img">
+                        <h3>Фантом</h3>
+                        <p>Сингл</p>
+                    </div>
+                </a>
+                
+                <a href="https://open.spotify.com/track/19fpeqSXJ8FughvGYAR2S4" target="_blank" class="card-link">
+                    <div class="card">
+                        <img src="shipuchka.jpg" alt="Шипучка" class="card-img">
+                        <h3>Шипучка</h3>
+                        <p>Сингл</p>
+                    </div>
+                </a>
+                
+                <a href="https://open.spotify.com/track/6OKVKdDydSVVqt4I5DvFwk" target="_blank" class="card-link">
+                    <div class="card">
+                        <img src="love.jpg" alt="Жорстока любов" class="card-img">
+                        <h3>Жорстока любов</h3>
+                        <p>Сингл</p>
+                    </div>
+                </a>
+                
+                <a href="https://open.spotify.com/track/7BOwQUxIyPXx14vuA9xJDQ" target="_blank" class="card-link">
+                    <div class="card">
+                        <img src="miles.jpg" alt="Miles Behind" class="card-img">
+                        <h3>Miles Behind</h3>
+                        <p>Сингл</p>
+                    </div>
+                </a>
+                
+                <a href="https://open.spotify.com/track/3hzgecM2Ijm59UzSnHUZh3" target="_blank" class="card-link">
+                    <div class="card">
+                        <img src="shadows.jpg" alt="Shadows Play" class="card-img">
+                        <h3>Shadows Play</h3>
+                        <p>Сингл</p>
+                    </div>
+                </a>
+
+                <a href="https://open.spotify.com/track/7bSqTsXL2mu89e83RAxln4" target="_blank" class="card-link">
+                    <div class="card">
+                        <img src="midnight.jpg" alt="Midnight Lane" class="card-img">
+                        <h3>Midnight Lane</h3>
+                        <p>Сингл</p>
+                    </div>
+                </a>
+
+                <!-- Новий реліз: Тут і Тепер -->
+                <a href="https://open.spotify.com/track/6pPGhjDCIqzQhh1DQT9APH?si=AcmWNnQKTgWNl1l4Wubdgg&utm_source=copy-link" target="_blank" class="card-link">
+                    <div class="card">
+                        <img src="тут.jpg" alt="Тут і Тепер" class="card-img">
+                        <h3>Тут і Тепер</h3>
+                        <p>Сингл</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Очікувані треки -->
+        <section id="upcoming">
+            <h2>Незабаром</h2>
+            <div class="upcoming-container">
+                <!-- Новий очікуваний трек: Ти світло -->
+                <div class="upcoming-box">
+                    <img src="ти світло.jpg" alt="Ти світло">
+                    <h3>Ти світло</h3>
+                    <p>Новий трек готується до виходу.</p>
+                </div>
+                <div class="upcoming-box">
+                    <img src="dontlookback.jpg" alt="Don't Look Back">
+                    <h3>Don't Look Back</h3>
+                    <p>Нова історія готується до виходу.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Музичні платформи та контакти -->
+        <section id="links">
+            <h2>Слухати тут</h2>
+            <div class="social-links">
+                <a href="#" target="_blank">Spotify</a>
+                <a href="#" target="_blank">Apple Music</a>
+                <a href="#" target="_blank">YouTube Music</a>
+                <a href="#" target="_blank">Instagram</a>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Rick Alvex. Всі права захищено.</p>
+    </footer>
+
+    <!-- Скрипт для плавного динамічного паралаксу -->
+    <script>
+        window.addEventListener('scroll', function() {
+            const bg = document.querySelector('.bg-moving');
+            
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            let scrollPos = window.scrollY;
+            
+            if (maxScroll <= 0) return;
+
+            let scrollPercent = scrollPos / maxScroll;
+            let moveDistance = scrollPercent * 20; 
+            
+            bg.style.transform = 'translateY(-' + moveDistance + 'vh)';
+        });
+    </script>
+
+</body>
+</html>
